@@ -1,14 +1,33 @@
 
+import { useState } from "react";
+import Sidebar from "./components/Sidebar";
+import Navbar from "./components/Navbar";
+
+import Dashboard from "./pages/Dashboard";
+import Students from "./pages/Students";
+import LeaveManagement from "./pages/LeaveManagement";
+import HostelRooms from "./pages/HostelRooms";
+
 import "./App.css";
 
 function App() {
+  const [activePage, setActivePage] = useState("Overview");
+
   return (
     <div className="app">
-      <h1>HostelSense AI</h1>
-      <p>Intelligent Hostel Operations Platform</p>
-      <p>Welcome to the future of smart hostel operations.</p>
+      <Sidebar activePage={activePage} onNavigate={setActivePage} />
+
+      <main className="main">
+        <Navbar />
+
+        {activePage === "Overview" && <Dashboard />}
+        {activePage === "Students" && <Students />}
+        {activePage === "Leave Management" && <LeaveManagement />}
+        {activePage === "Hostel & Rooms" && <HostelRooms />}
+      </main>
     </div>
   );
 }
 
 export default App;
+
