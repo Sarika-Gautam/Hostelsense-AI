@@ -7,7 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import Students from "./pages/Students";
 import LeaveManagement from "./pages/LeaveManagement";
 import HostelRooms from "./pages/HostelRooms";
-
+import Complaints from "./pages/Complaints";
 import "./App.css";
 
 function App() {
@@ -24,6 +24,7 @@ function App() {
         {activePage === "Students" && <Students />}
         {activePage === "Leave Management" && <LeaveManagement />}
         {activePage === "Hostel & Rooms" && <HostelRooms />}
+        {activePage === "Complaints" && <Complaints />}
       </main>
     </div>
   );
