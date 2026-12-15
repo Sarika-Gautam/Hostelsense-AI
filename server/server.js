@@ -6,29 +6,34 @@ require("dotenv").config();
 const Groq = require("groq-sdk");
 const connectDB = require("./config/db");
 
+// Import Routes
 const complaintRoutes = require("./routes/complaintRoutes");
 const roomRoutes = require("./routes/roomRoutes");
+const studentRoutes = require("./routes/studentRoutes");
 
+// Initialize Express App
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
 
-// Routes
+// API Routes
 app.use("/api/complaints", complaintRoutes);
 app.use("/api/rooms", roomRoutes);
+app.use("/api/students", studentRoutes);
 
-// Home route
+// Home Route
 app.get("/", (req, res) => {
   res.send("Welcome to HostelSense AI Backend!");
 });
 
-// AI setup
+// Groq AI Setup
 const groq = new Groq({
   apiKey: process.env.GROQ_API_KEY,
 });
 
+// AI Test Route
 app.get("/api/ai/test", (req, res) => {
   res.json({
     success: true,
@@ -37,7 +42,7 @@ app.get("/api/ai/test", (req, res) => {
   });
 });
 
-// AI complaint analysis
+// AI Complaint Analysis Route
 app.post("/api/ai/analyze-complaint", async (req, res) => {
   try {
     const { description } = req.body;
@@ -51,6 +56,7 @@ app.post("/api/ai/analyze-complaint", async (req, res) => {
 
     const response = await groq.chat.completions.create({
       model: "openai/gpt-oss-120b",
+
       messages: [
         {
           role: "system",
@@ -69,11 +75,17 @@ app.post("/api/ai/analyze-complaint", async (req, res) => {
           content: description,
         },
       ],
-      response_format: { type: "json_object" },
+
+      response_format: {
+        type: "json_object",
+      },
+
       temperature: 0.3,
     });
 
-    const result = JSON.parse(response.choices[0].message.content);
+    const result = JSON.parse(
+      response.choices[0].message.content
+    );
 
     res.status(200).json({
       success: true,
@@ -82,6 +94,7 @@ app.post("/api/ai/analyze-complaint", async (req, res) => {
       suggestedSolution: result.suggestedSolution,
       wardenResponse: result.wardenResponse,
     });
+
   } catch (error) {
     console.error("Groq AI Error:", error.message);
 
@@ -93,7 +106,7 @@ app.post("/api/ai/analyze-complaint", async (req, res) => {
   }
 });
 
-// Start server
+// Start Server
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
@@ -103,6 +116,7 @@ const startServer = async () => {
     app.listen(PORT, () => {
       console.log(`HostelSense AI Server running on port ${PORT}`);
     });
+
   } catch (error) {
     console.error("Server startup failed:", error.message);
     process.exit(1);
