@@ -30,10 +30,12 @@ const roomSchema = new mongoose.Schema(
       max: 2,
     },
 
-    students: {
-      type: [mongoose.Schema.Types.ObjectId],
-      default: [],
-    },
+    students: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Student",
+      },
+    ],
 
     status: {
       type: String,
@@ -41,11 +43,10 @@ const roomSchema = new mongoose.Schema(
       default: "Available",
     },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true }
 );
 
+// Prevent duplicate room numbers within the same block
 roomSchema.index(
   { block: 1, roomNumber: 1 },
   { unique: true }
