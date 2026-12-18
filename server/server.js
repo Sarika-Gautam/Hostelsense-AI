@@ -11,6 +11,7 @@ const complaintRoutes = require("./routes/complaintRoutes");
 const roomRoutes = require("./routes/roomRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const allocationRoutes = require("./routes/allocationRoutes");
+const leaveRoutes = require("./routes/leaveRoutes");
 // Initialize Express App
 const app = express();
 
@@ -23,6 +24,7 @@ app.use("/api/complaints", complaintRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/students", studentRoutes);
 app.use("/api/allocation", allocationRoutes);
+app.use("/api/leaves", leaveRoutes);
 // Home Route
 app.get("/", (req, res) => {
   res.send("Welcome to HostelSense AI Backend!");
